@@ -4,9 +4,9 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     controller-gen.kubebuilder.io/version: v0.16.5
-  name: workerpools.fastverk.savvifi.com
+  name: workerpools.fastverk.dev
 spec:
-  group: fastverk.savvifi.com
+  group: fastverk.dev
   names:
     categories:
     - fastverk

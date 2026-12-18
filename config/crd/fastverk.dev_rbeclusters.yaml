@@ -4,9 +4,9 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     controller-gen.kubebuilder.io/version: v0.16.5
-  name: rbeclusters.fastverk.savvifi.com
+  name: rbeclusters.fastverk.dev
 spec:
-  group: fastverk.savvifi.com
+  group: fastverk.dev
   names:
     categories:
     - fastverk
@@ -919,7 +919,7 @@ spec:
                       BuildDirectory selects how a worker materializes an action's input root.
 
                       ⭐ THIS IS THE LARGEST SINGLE LEVER ON BUILD WALL TIME, and it attacks demand
-                      rather than supply. Measured on savvifi/aion run 31396048925 (a GREEN build):
+                      rather than supply. Measured on gnomon-sh/gnomon run 31396048925 (a GREEN build):
                       input fetch 83.0% of remote action time against execute 2.1% -- a fetch:exec
                       ratio of 40 : 1. `native` materializes the ENTIRE input root on local disk before
                       the action runs, every file, whether it is read or not; `virtual` fetches blobs
@@ -1159,7 +1159,7 @@ spec:
               lastProbeTrigger:
                 description: |-
                   LastProbeTrigger is the opaque token of the most recently handled on-demand
-                  probe (the `fastverk.savvifi.com/probe-now` annotation). When the annotation
+                  probe (the `fastverk.dev/probe-now` annotation). When the annotation
                   differs, the controller kicks a fresh smoke-build Job. This is how the
                   control-plane RunSmokeBuild RPC drives an on-demand RBE test.
                 type: string

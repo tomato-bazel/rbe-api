@@ -27,12 +27,13 @@ naming a particular AWS account's registry — has been removed, both because it
 in a public package and because it is a hosted-platform symbol in an API that is deliberately
 host-agnostic. Set `containerImage` explicitly on the `RbeCluster`.
 
-## The group is still `fastverk.savvifi.com/v1`
+## The group is `fastverk.dev/v1`
 
-Deliberately. Re-homing the *types* is a pure code move. Re-homing the *API group* is a live
-migration on the CRDs that run a build fleet, and conflating the two orphans every existing CR.
+The group moved to `fastverk.dev/v1` from an earlier domain. Re-homing the *types* is a pure
+code move; re-homing the *API group* is a live migration on the CRDs that run a build fleet, and
+a cluster still serving CRs under the earlier group must migrate them, or they are orphaned.
 
-When the group does move, it moves additively:
+The migration is additive:
 
 1. publish the new group alongside the old; the controller reconciles both
 2. dual-write, and confirm the reconciled output is **byte-identical**

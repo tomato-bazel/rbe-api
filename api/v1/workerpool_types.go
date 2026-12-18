@@ -1,7 +1,7 @@
 /*
 Copyright 2026 fastverk.
 
-The `WorkerPool` CRD (fastverk.savvifi.com/v1) — a pool of Buildbarn workers of a
+The `WorkerPool` CRD (fastverk.dev/v1) — a pool of Buildbarn workers of a
 single toolchain flavor, attached to an RbeCluster. It is the platform-side model
 of "which toolchains the RBE offers": each pool runs a specific runner image (the
 action-environment rootfs — clang, gcc, CUDA, Lean, …) and advertises a matching

@@ -1,7 +1,7 @@
 /*
 Copyright 2026 fastverk.
 
-The `RbeCluster` CRD (fastverk.savvifi.com/v1) — a Buildbarn remote-build-execution
+The `RbeCluster` CRD (fastverk.dev/v1) — a Buildbarn remote-build-execution
 cluster as a first-class Kubernetes object. The operator reconciles the CR into a
 buildbarn install by DELEGATING to a Helm-runner Job (it renders the CR spec into
 buildbarn chart values and runs `helm upgrade --install`), then proves the cluster
@@ -187,7 +187,7 @@ type RbeWorkerSpec struct {
 	// BuildDirectory selects how a worker materializes an action's input root.
 	//
 	// ⭐ THIS IS THE LARGEST SINGLE LEVER ON BUILD WALL TIME, and it attacks demand
-	// rather than supply. Measured on savvifi/aion run 31396048925 (a GREEN build):
+	// rather than supply. Measured on gnomon-sh/gnomon run 31396048925 (a GREEN build):
 	// input fetch 83.0% of remote action time against execute 2.1% -- a fetch:exec
 	// ratio of 40 : 1. `native` materializes the ENTIRE input root on local disk before
 	// the action runs, every file, whether it is read or not; `virtual` fetches blobs
@@ -666,7 +666,7 @@ type RbeClusterStatus struct {
 	// +optional
 	LastProbe *RbeProbeStatus `json:"lastProbe,omitempty"`
 	// LastProbeTrigger is the opaque token of the most recently handled on-demand
-	// probe (the `fastverk.savvifi.com/probe-now` annotation). When the annotation
+	// probe (the `fastverk.dev/probe-now` annotation). When the annotation
 	// differs, the controller kicks a fresh smoke-build Job. This is how the
 	// control-plane RunSmokeBuild RPC drives an on-demand RBE test.
 	// +optional
