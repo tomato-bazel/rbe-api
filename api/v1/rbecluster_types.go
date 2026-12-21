@@ -139,6 +139,13 @@ type RbeWorkerSpec struct {
 	// +kubebuilder:default="ghcr.io/catthehacker/ubuntu:act-22.04"
 	// +optional
 	RunnerImage string `json:"runnerImage,omitempty"`
+	// ImagePullSecrets references existing registry Secrets in the RbeCluster's
+	// namespace. The worker Pod uses them for all images, including init containers.
+	// Secret creation and refresh are managed separately from the RBE API.
+	// +optional
+	// +listType=map
+	// +listMapKey=name
+	ImagePullSecrets []corev1.LocalObjectReference `json:"imagePullSecrets,omitempty"`
 	// ContainerImage is advertised to the scheduler for action routing + the RBE
 	// action-cache key. MUST equal docker://<runnerImage> AND the consumer's
 	// //platforms:rbe container-image exec-property, or actions never match.
