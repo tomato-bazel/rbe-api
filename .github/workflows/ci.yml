@@ -1,0 +1,23 @@
+name: API checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  schema:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go test ./...
+      - run: go install sigs.k8s.io/controller-tools/cmd/controller-gen@v0.16.5
+      - name: Verify generated schema and DeepCopy code
+        run: |
+          controller-gen object:headerFile=hack/boilerplate.go.txt paths=./api/...
+          controller-gen crd paths=./api/... output:crd:artifacts:config=config/crd
+          git diff --exit-code -- api/v1/zz_generated.deepcopy.go config/crd

@@ -54,3 +54,12 @@ default described above.
 controller-gen object:headerFile=hack/boilerplate.go.txt paths=./api/...
 controller-gen crd paths=./api/... output:crd:artifacts:config=config/crd
 ```
+
+
+## Private worker registries
+
+Set `spec.worker.imagePullSecrets` to a list of Kubernetes Secret references
+(`- name: registry-pull`). Secrets must exist in the RbeCluster namespace and be
+refreshed by your credential manager. This API stores names only. An operator and
+Buildbarn chart that forward this field to the worker Pod are required; updating
+the CRD alone does not grant registry access.

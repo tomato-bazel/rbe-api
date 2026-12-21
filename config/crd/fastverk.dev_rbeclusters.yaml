@@ -1034,6 +1034,31 @@ spec:
                           pointless anyway. Empty = the chart default (5s).
                         type: string
                     type: object
+                  imagePullSecrets:
+                    description: |-
+                      ImagePullSecrets references existing registry Secrets in the RbeCluster's
+                      namespace. The worker Pod uses them for all images, including init containers.
+                      Secret creation and refresh are managed separately from the RBE API.
+                    items:
+                      description: |-
+                        LocalObjectReference contains enough information to let you locate the
+                        referenced object inside the same namespace.
+                      properties:
+                        name:
+                          default: ""
+                          description: |-
+                            Name of the referent.
+                            This field is effectively required, but due to backwards compatibility is
+                            allowed to be empty. Instances of this type with an empty value here are
+                            almost certainly wrong.
+                            More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+                          type: string
+                      type: object
+                      x-kubernetes-map-type: atomic
+                    type: array
+                    x-kubernetes-list-map-keys:
+                    - name
+                    x-kubernetes-list-type: map
                   memoryLimit:
                     description: |-
                       MemoryLimit caps per-worker-pod memory. Empty = no limit (the chart default).
